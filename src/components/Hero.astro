@@ -2,10 +2,11 @@
 import Logo from "./Logo.astro";
 import { BRAND_EXPANSION, CONTACT_HREF } from "../config";
 
+// Keep in sync with offset-path in the styles below.
 const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
 ---
 
-<header class="hero grid-bg">
+<section class="hero grid-bg" aria-label="Introduction">
   <div class="wrap inner">
     <div class="copy">
       <h1><Logo /><span class="sr-only"> — {BRAND_EXPANSION}</span></h1>
@@ -24,7 +25,6 @@ const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
       viewBox="0 0 420 420"
       role="img"
       aria-labelledby="orbit-title"
-      style={`--orbit:path("${ORBIT_PATH}")`}
     >
       <title id="orbit-title">A path travelling from problem to deployed</title>
       <defs>
@@ -48,12 +48,12 @@ const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
       <text x="396" y="120" text-anchor="end">DEPLOYED</text>
     </svg>
   </div>
-</header>
+</section>
 
 <style>
   .hero {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: min(100vh, 960px);
+    min-height: min(100svh, 960px);
     display: grid;
     align-items: center;
     padding-block: clamp(48px, 8vw, 96px);
@@ -127,7 +127,7 @@ const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
   .runner {
     fill: var(--s);
     filter: drop-shadow(0 0 10px var(--s));
-    offset-path: var(--orbit);
+    offset-path: path("M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90");
     offset-rotate: 0deg;
     offset-distance: 0%;
     animation: travel 9s linear infinite;

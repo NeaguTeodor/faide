@@ -1,0 +1,99 @@
+---
+import { BRAND_NAME, BRAND_TLD, COMPANY, CONTACT_EMAIL, CONTACT_HREF } from "../config";
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap inner">
+    <div class="legal">
+      <p class="name">{COMPANY.name}</p>
+      <dl>
+        <div><dt>CUI</dt><dd>{COMPANY.cui}</dd></div>
+        <div><dt>Reg. Com.</dt><dd>{COMPANY.regCom}</dd></div>
+        <div><dt>Registered address</dt><dd>{COMPANY.address}</dd></div>
+      </dl>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/privacy">Privacy</a>
+      <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>
+    </nav>
+    <p class="copy">
+      © {year}{" "}{COMPANY.name}. {BRAND_NAME}.{BRAND_TLD} is operated by {COMPANY.name}, {COMPANY.country}.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: clamp(40px, 6vw, 64px);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 0.875rem;
+    color: var(--mut);
+  }
+
+  .inner {
+    display: grid;
+    gap: 28px;
+  }
+
+  .name {
+    font: 500 0.8125rem var(--mono);
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+
+  dl {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+  }
+
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+
+  dt::after {
+    content: ":";
+  }
+
+  dd {
+    color: var(--ink);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .copy {
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 760px) {
+    .inner {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
+
+    nav {
+      justify-content: flex-end;
+    }
+
+    .copy {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

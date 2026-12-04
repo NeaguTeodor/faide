@@ -1,9 +1,49 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import Gap from "../components/Gap.astro";
+import What from "../components/What.astro";
+import Paths from "../components/Paths.astro";
+import Flow from "../components/Flow.astro";
+import Closing from "../components/Closing.astro";
+import Footer from "../components/Footer.astro";
+import {
+  BRAND_NAME,
+  BRAND_EXPANSION,
+  COMPANY,
+  CONTACT_EMAIL,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from "../config";
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: BRAND_NAME,
+  alternateName: BRAND_EXPANSION,
+  legalName: COMPANY.name,
+  description: SITE_DESCRIPTION,
+  url: SITE_URL,
+  logo: `${SITE_URL}/og.png`,
+  email: CONTACT_EMAIL,
+  vatID: COMPANY.cui,
+  identifier: COMPANY.regCom,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.address,
+    addressCountry: COMPANY.country,
+  },
+};
 ---
 
-<Base>
-  <Hero />
-  <main id="main"></main>
+<Base jsonLd={organization}>
+  <main id="main">
+    <Hero />
+    <Gap />
+    <What />
+    <Paths />
+    <Flow />
+    <Closing />
+  </main>
+  <Footer />
 </Base>

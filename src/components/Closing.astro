@@ -1,0 +1,55 @@
+---
+import Logo from "./Logo.astro";
+import { BRAND_EXPANSION, CONTACT_EMAIL, CONTACT_HREF } from "../config";
+---
+
+<section class="section close grid-bg" aria-labelledby="close-h">
+  <div class="wrap">
+    <p class="kick">Next step</p>
+    <p class="mark" aria-hidden="true"><Logo /></p>
+    <h2 id="close-h">Tell us the problem. <em>We will tell you what it takes.</em></h2>
+    <a class="btn" href={CONTACT_HREF}>
+      <span class="sr-only">Email us at </span>{CONTACT_EMAIL}
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <p class="who">{BRAND_EXPANSION}</p>
+  </div>
+</section>
+
+<style>
+  .close {
+    background-image: radial-gradient(700px 380px at -5% 105%, #ffb34712, transparent 70%);
+  }
+
+  .mark {
+    margin-top: clamp(20px, 3vw, 36px);
+    font-size: clamp(4.5rem, 1.6rem + 12.8vw, 10.625rem);
+    line-height: 0.95;
+    color: var(--ink);
+  }
+
+  h2 {
+    max-width: 800px;
+    margin-top: clamp(20px, 3vw, 36px);
+    font-size: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+    line-height: 1.2;
+  }
+
+  h2 em {
+    display: inline-block;
+  }
+
+  .btn {
+    margin-top: clamp(28px, 4vw, 44px);
+    text-transform: none;
+    letter-spacing: 0.04em;
+    font-size: 1rem;
+  }
+
+  .who {
+    margin-top: clamp(48px, 7vw, 88px);
+    font: 500 0.8125rem var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+</style>
