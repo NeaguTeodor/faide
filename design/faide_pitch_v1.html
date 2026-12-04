@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>faide.com — Forward AI Deploy Engineers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e13; --bg2:#0f151c; --panel:#121a23; --line:#223042; --ink:#eaf0f4; --mut:#8a9aab;
+  --a:#4fd1e8; --b:#ffb347; --c:#ff7a85; --s:#c8f542;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05080b;color:var(--ink);font-family:var(--sans);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);overflow:hidden;
+  background-image:radial-gradient(900px 420px at 85% -10%,#4fd1e814,transparent 70%),radial-gradient(700px 380px at -5% 105%,#ffb34712,transparent 70%),linear-gradient(var(--bg),var(--bg2))}
+#stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);pointer-events:none}
+.slide{position:absolute;inset:0;padding:56px 72px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.kick{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.kick i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s);margin-right:10px;box-shadow:0 0 0 4px #c8f54222;vertical-align:1px}
+h2{font:400 54px/1.05 var(--serif);letter-spacing:-.01em;margin:14px 0 0}
+h2 em{font-style:italic;color:var(--s)}
+p{color:var(--mut);font-size:19px;line-height:1.55}
+.dot{display:inline-block;border-radius:50%;background:var(--s);box-shadow:0 0 0 0 #c8f54288;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #c8f54299}70%{box-shadow:0 0 0 18px #c8f54200}100%{box-shadow:0 0 0 0 #c8f54200}}
+
+/* 1 cover */
+.cover .mark{position:absolute;left:72px;top:200px;font:400 230px/0.9 var(--serif);letter-spacing:-.04em}
+.cover .mark .dot{width:38px;height:38px;margin:0 8px 0 10px;vertical-align:8px}
+.cover .mark small{font:400 120px var(--serif);color:var(--mut);letter-spacing:-.02em}
+.cover .sub{position:absolute;left:78px;top:452px;font:500 15px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--s)}
+.cover .tag{position:absolute;left:76px;top:500px;width:720px;font:400 40px/1.2 var(--serif);color:var(--ink)}
+.cover .tag span{color:var(--mut);font-style:italic}
+.cover .hint{position:absolute;left:76px;bottom:48px;font:400 13px var(--mono);color:var(--mut);letter-spacing:.08em}
+.orbit{position:absolute;right:60px;top:70px;width:420px;height:420px}
+
+/* 2 gap */
+.gap .big{position:absolute;left:72px;top:150px;width:470px}
+.gap .big h2{font-size:64px}
+.gap ol{position:absolute;left:640px;top:150px;width:560px;list-style:none}
+.gap li{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:6px}
+.gap li:last-child{border-bottom:1px solid var(--line)}
+.gap li b{font:500 14px var(--mono);color:var(--s);padding-top:6px}
+.gap li strong{font:400 30px/1.15 var(--serif);color:var(--ink);display:block}
+.gap li span{font-size:16px;color:var(--mut);display:block;margin-top:6px}
+
+/* 3 what */
+.what h2{max-width:900px}
+.steps{position:absolute;left:72px;right:72px;top:290px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:25px;height:2px;background:linear-gradient(90deg,var(--a),var(--b),var(--s))}
+.st .n{position:relative;width:52px;height:52px;border-radius:50%;background:var(--bg);border:2px solid var(--c1);display:grid;place-items:center;font:500 16px var(--mono);color:var(--c1)}
+.st h3{font:400 40px var(--serif);margin:26px 0 10px}
+.st p{font-size:18px}
+.st:nth-child(1){--c1:var(--a)}.st:nth-child(2){--c1:var(--b)}.st:nth-child(3){--c1:var(--s)}
+
+/* 4 paths */
+.paths .two{position:absolute;left:72px;right:72px;top:190px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.path{padding:10px 48px 0 0}
+.path+.path{padding:10px 0 0 48px;border-left:1px solid var(--line)}
+.path .lab{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+.path h3{font:400 52px/1.05 var(--serif);margin:14px 0 18px}
+.path ul{list-style:none;margin-top:18px}
+.path li{font-size:18px;color:var(--ink);padding:10px 0 10px 28px;position:relative;border-top:1px solid var(--line)}
+.path li::before{content:"";position:absolute;left:0;top:19px;width:9px;height:9px;border-radius:50%;background:var(--c1)}
+.path:nth-child(1){--c1:var(--a)}.path:nth-child(2){--c1:var(--b)}
+.paths .foot{position:absolute;left:72px;bottom:52px;font:400 30px var(--serif);color:var(--ink)}
+.paths .foot em{color:var(--s)}
+
+/* 5 flow */
+.flow{padding:30px 40px 0}
+.flow h2{font-size:40px;margin-top:8px}
+.dwrap{position:absolute;left:40px;right:40px;top:102px}
+svg#dg{width:1200px;height:620px;display:block}
+.lane-t{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:all .4s}
+.node .l{font:600 14px var(--sans);fill:var(--mut);transition:fill .4s}
+.node .s{font:400 11px var(--sans);fill:#5f6f80;transition:fill .4s}
+.node.done rect{stroke:var(--col);fill:color-mix(in srgb,var(--col) 9%,var(--panel))}
+.node.done .l{fill:var(--ink)}
+.node.on rect{stroke:var(--col);stroke-width:2.5;fill:color-mix(in srgb,var(--col) 20%,var(--panel));filter:drop-shadow(0 0 14px color-mix(in srgb,var(--col) 55%,transparent))}
+.node.on .l{fill:#fff}.node.on .s{fill:var(--ink)}
+.node{cursor:pointer}
+.hub circle{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:all .4s}
+.hub text{font:600 11px var(--mono);letter-spacing:.12em;fill:var(--mut)}
+.hub.done circle{stroke:var(--s)}.hub.on circle{stroke:var(--s);stroke-width:3;fill:#c8f54222;filter:drop-shadow(0 0 16px #c8f54299)}
+.hub.on text,.hub.done text{fill:var(--ink)}
+.edge{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.edge.done{stroke:var(--col)}
+#ptr circle.core{fill:var(--s);filter:drop-shadow(0 0 10px #c8f542)}
+#ptr circle.halo{fill:none;stroke:var(--s);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+#ptr{transition:opacity .3s}
+.cap{position:absolute;left:0;top:380px;width:620px;height:226px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:#0c131bcc;backdrop-filter:blur(4px)}
+.cap .k{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--col,var(--s));transition:color .3s}
+.cap h4{font:400 34px/1.1 var(--serif);margin:8px 0 8px}
+.cap p{font-size:16px;line-height:1.5;min-height:48px}
+.ctl{position:absolute;left:24px;right:24px;bottom:16px;display:flex;align-items:center;gap:8px}
+.ctl button{font:500 13px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer}
+.ctl button:hover{border-color:var(--s)}
+.ctl button:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+.ctl .play{background:var(--s);color:#0a0e13;border-color:var(--s);min-width:74px}
+.ctl .prog{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-left:6px}
+.ctl .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--s));transition:width .5s}
+
+/* 6 rules */
+.rules .rows{position:absolute;left:72px;right:72px;top:190px}
+.row{display:grid;grid-template-columns:80px 460px 1fr;align-items:baseline;gap:0;padding:30px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row b{font:500 14px var(--mono);color:var(--s)}
+.row strong{font:400 42px/1.1 var(--serif)}
+.row span{font-size:18px;color:var(--mut)}
+
+/* 7 close */
+.close .mark{position:absolute;left:72px;top:210px;font:400 170px/0.95 var(--serif);letter-spacing:-.03em}
+.close .mark .dot{width:28px;height:28px;margin:0 6px 0 8px;vertical-align:6px}
+.close .mark small{font:400 96px var(--serif);color:var(--mut)}
+.close .cta{position:absolute;left:76px;top:440px;font:400 44px/1.2 var(--serif);max-width:800px}
+.close .cta em{color:var(--s)}
+.close .who{position:absolute;left:78px;bottom:52px;font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+
+/* chrome */
+#bar{position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--s));transition:width .5s;z-index:5}
+#nav{position:absolute;right:28px;bottom:22px;display:flex;gap:10px;align-items:center;z-index:5;font:400 12px var(--mono);color:var(--mut)}
+#nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0c131bcc;color:var(--ink);cursor:pointer;font-size:15px}
+#nav button:hover{border-color:var(--s)}
+#nav button:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dot,#ptr circle.halo{animation:none}.slide,.slide.on{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bar"></div>
+
+<!-- 1 COVER -->
+<section class="slide cover on" data-i="0">
+  <svg class="orbit" viewBox="0 0 420 420" aria-hidden="true">
+    <defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#4fd1e8"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#c8f542"/></linearGradient></defs>
+    <path id="orb" d="M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90" fill="none" stroke="url(#og)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <circle r="9" fill="#c8f542" style="filter:drop-shadow(0 0 10px #c8f542)"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></circle>
+    <circle cx="30" cy="330" r="5" fill="#4fd1e8"/><circle cx="390" cy="90" r="5" fill="#c8f542"/>
+    <text x="40" y="362" fill="#8a9aab" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="2">PROBLEM</text>
+    <text x="300" y="70" fill="#8a9aab" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="2">DEPLOYED</text>
+  </svg>
+  <div class="mark">faide<span class="dot"></span><small>com</small></div>
+  <div class="sub">Forward AI Deploy Engineers</div>
+  <div class="tag">Bring us the problem. <span>We deploy the answer.</span></div>
+  <div class="hint">AI SOFTWARE CONSULTANCY &nbsp;·&nbsp; PRESS → TO BEGIN</div>
+</section>
+
+<!-- 2 GAP -->
+<section class="slide gap" data-i="1">
+  <div class="kick"><i></i>The gap</div>
+  <div class="big"><h2>Everyone has an AI idea. <em>Few have it running.</em></h2></div>
+  <ol>
+    <li><b>01</b><div><strong>Ideas stall at the demo.</strong><span>A prototype is easy. A working system inside your business is not.</span></div></li>
+    <li><b>02</b><div><strong>Good AI engineers are hard to find.</strong><span>Hiring one takes months, and you only learn if they are good afterwards.</span></div></li>
+    <li><b>03</b><div><strong>Vendors sell tools, not outcomes.</strong><span>You still have to work out what to build, and who builds it.</span></div></li>
+  </ol>
+</section>
+
+<!-- 3 WHAT -->
+<section class="slide what" data-i="2">
+  <div class="kick"><i></i>What we do</div>
+  <h2>One idea, kept simple: you bring a need, <em>we deliver.</em></h2>
+  <div class="steps">
+    <div class="st"><div class="n">01</div><h3>Analyze</h3><p>We take your project, problem or idea apart: goals, constraints, data, risk.</p></div>
+    <div class="st"><div class="n">02</div><h3>Consult</h3><p>You get a straight recommendation: what to build, what to buy, what to skip.</p></div>
+    <div class="st"><div class="n">03</div><h3>Deliver</h3><p>Based on the need, we ship the product, or the people who will build it.</p></div>
+  </div>
+</section>
+
+<!-- 4 PATHS -->
+<section class="slide paths" data-i="3">
+  <div class="kick"><i></i>Two ways we deliver</div>
+  <h2>Same analysis. <em>Two possible outcomes.</em></h2>
+  <div class="two">
+    <div class="path"><div class="lab">Path 01</div><h3>An AI agentic product</h3><p>Built around your need and deployed in your stack.</p>
+      <ul><li>Agents that do the work, not just answer questions</li><li>Designed from the analysis, not from a template</li><li>Handed over running</li></ul></div>
+    <div class="path"><div class="lab">Path 02</div><h3>Vouched AI engineers</h3><p>High-skill engineers who join your team.</p>
+      <ul><li>Every engineer interviewed by us</li><li>Every engineer vouched for by us</li><li>Matched to the need, not to a job board</li></ul></div>
+  </div>
+  <div class="foot">The need picks the path. <em>Not our catalog.</em></div>
+</section>
+
+<!-- 5 FLOW -->
+<section class="slide flow" data-i="4">
+  <div class="kick"><i></i>The flow</div>
+  <h2>From first hello to <em>deployed</em></h2>
+  <div class="dwrap">
+    <svg id="dg" viewBox="0 0 1200 620" role="img" aria-label="Workflow: three outreach lanes lead to a client need, then analyze, consult, deliver a product or engineers, deployed"></svg>
+    <div class="cap" id="cap">
+      <div class="k" id="ck"></div><h4 id="ct"></h4><p id="cp"></p>
+      <div class="ctl">
+        <button id="bPrev" aria-label="Previous step">◀</button>
+        <button id="bPlay" class="play">Pause</button>
+        <button id="bNext" aria-label="Next step">▶</button>
+        <button id="bSpeed" aria-label="Speed">1×</button>
+        <div class="prog"><i id="pg"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 RULES -->
+<section class="slide rules" data-i="5">
+  <div class="kick"><i></i>How we win trust</div>
+  <h2>Three rules we <em>do not break.</em></h2>
+  <div class="rows">
+    <div class="row"><b>01</b><strong>Pain before product.</strong><span>We ask about their problems first. We never open with what we sell.</span></div>
+    <div class="row"><b>02</b><strong>No silent threads.</strong><span>Every conversation gets a follow-up. Silence is not a no.</span></div>
+    <div class="row"><b>03</b><strong>Vouched, or not sent.</strong><span>An engineer we have not interviewed does not go to a client.</span></div>
+  </div>
+</section>
+
+<!-- 7 CLOSE -->
+<section class="slide close" data-i="6">
+  <div class="kick"><i></i>Next step</div>
+  <div class="mark">faide<span class="dot"></span><small>com</small></div>
+  <div class="cta">Tell us the problem. <em>We will tell you what it takes.</em></div>
+  <div class="who">Forward AI Deploy Engineers</div>
+</section>
+
+<div id="nav"><button id="pv" aria-label="Previous slide">←</button><span id="ct0">1 / 7</span><button id="nx" aria-label="Next slide">→</button></div>
+</div>
+
+<script>
+/* ---------- deck shell ---------- */
+const stage = document.getElementById("stage");
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0;
+function fit() {
+  const s = Math.min(innerWidth / 1280, innerHeight / 720);
+  stage.style.transform = "scale(" + s + ") translate(-50%,-50%)";
+  stage.style.left = "50%"; stage.style.top = "50%";
+  stage.style.transformOrigin = "0 0";
+  /* translate(-50%,-50%) is applied before scale in the transform list order => use margin offset instead */
+  stage.style.transform = "scale(" + s + ")";
+  stage.style.left = (innerWidth - 1280 * s) / 2 + "px";
+  stage.style.top = (innerHeight - 720 * s) / 2 + "px";
+}
+addEventListener("resize", fit); fit();
+function show(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  cur = i;
+  document.getElementById("bar").style.width = ((i + 1) / slides.length * 100) + "%";
+  document.getElementById("ct0").textContent = (i + 1) + " / " + slides.length;
+  try { history.replaceState(null, "", "#" + (i + 1)); } catch (_) {}
+  if (i === 4) flow.start(); else flow.stop();
+}
+document.getElementById("pv").onclick = () => show(cur - 1);
+document.getElementById("nx").onclick = () => show(cur + 1);
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") show(cur + 1);
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") show(cur - 1);
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === " " && cur === 4) { e.preventDefault(); flow.toggle(); }
+  else if (e.key === "f" || e.key === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+});
+
+/* ---------- flow diagram ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const C = { a: "#4fd1e8", b: "#ffb347", c: "#ff7a85", s: "#c8f542" };
+const NW = 132, NH = 54;
+
+/* steps: id, lane colour, label, sub, centre x,y, caption kicker/title/text, waypoints from previous step (null = jump) */
+const lanes = [
+  { t: "LinkedIn outreach", col: C.a, cy: 100, items: [
+    ["Set up", "Claude Chrome ext.", "Lane 1 · LinkedIn", "Set up the Claude Chrome extension", "Before the first message, the tooling is ready, so outreach stays fast and consistent."],
+    ["Reach out", "Send messages", "Lane 1 · LinkedIn", "Send the messages", "Short and human. One real observation about their work. No pitch deck."],
+    ["Review", "Overview cold calls", "Lane 1 · LinkedIn", "Overview the cold calling", "Look back at what we sent: who replied, which opening worked, who needs a nudge."],
+    ["Follow up", "Never skip it", "Lane 1 · LinkedIn", "Follow up", "Silence is not a no. Every thread gets a follow-up date."] ] },
+  { t: "Events & networking", col: C.b, cy: 200, items: [
+    ["Show up", "Go to events", "Lane 2 · Events", "Go to the events", "Be in the rooms where founders, CTOs and operators already talk shop."],
+    ["Listen", "Their problems", "Lane 2 · Events", "Listen first", "We talk about their problems, not about what we sell. What is slow, costly, or stuck?"],
+    ["Map pain", "Not our pitch", "Lane 2 · Events", "Map the pain points", "Write each pain down in their words. Nothing is pitched yet."],
+    ["Offer relief", "Then how we help", "Lane 2 · Events", "Offer relief", "Only now: here is how we could take that pain away."] ] },
+  { t: "Remote interviews", col: C.c, cy: 300, items: [
+    ["Apply", "Remote interviews", "Lane 3 · Interviews", "Apply as our own profiles", "Our engineers apply to remote roles, each with a vouched profile."],
+    ["HR calls", "Our profiles", "Lane 3 · Interviews", "HR calls back", "An interview is a conversation with a company that has a problem to solve."],
+    ["Reveal", "We run a company", "Lane 3 · Interviews", "The reveal", "We tell them plainly: we have a company that delivers software. The role becomes a project."] ] }
+];
+const S = [];       /* ordered steps */
+const nodes = {};   /* by id */
+const dg = document.getElementById("dg");
+const edgeLayer = el("g", {}, dg), nodeLayer = el("g", {}, dg);
+
+lanes.forEach((ln, li) => {
+  const t = el("text", { x: 24, y: ln.cy - 40, class: "lane-t", fill: ln.col }, nodeLayer); t.textContent = ln.t;
+  let prev = null;
+  ln.items.forEach((it, k) => {
+    const x = 24 + k * 152, id = "L" + li + k;
+    const g = el("g", { class: "node", tabindex: 0, role: "button", "aria-label": it[0] + ": " + it[3] }, nodeLayer);
+    g.style.setProperty("--col", ln.col);
+    el("rect", { x, y: ln.cy - NH / 2, width: NW, height: NH, rx: 12 }, g);
+    const a = el("text", { x: x + 14, y: ln.cy - 4, class: "l" }, g); a.textContent = it[0];
+    const b = el("text", { x: x + 14, y: ln.cy + 14, class: "s" }, g); b.textContent = it[1];
+    const step = { id, g, col: ln.col, cx: x + NW / 2, cy: ln.cy, k: it[2], t: it[3], p: it[4], wp: prev ? [[prev.cx, prev.cy], [x + NW / 2, ln.cy]] : null, edges: [] };
+    if (prev) {
+      const e = el("path", { class: "edge", d: "M" + (prev.cx + NW / 2) + " " + ln.cy + "H" + x }, edgeLayer); e.style.setProperty("--col", ln.col);
+      step.edges.push(e);
+    }
+    S.push(step); nodes[id] = step; prev = step;
+  });
+  ln.end = prev;
+});
+
+/* bus + hub */
+const BUS = 650, HX = 712, HY = 200;
+const busEdges = lanes.map(ln => {
+  const e = el("path", { class: "edge", d: "M" + (ln.end.cx + NW / 2) + " " + ln.cy + "H" + BUS + "V" + HY }, edgeLayer);
+  e.style.setProperty("--col", ln.col); return e;
+});
+const hubIn = el("path", { class: "edge", d: "M" + BUS + " " + HY + "H" + (HX - 34) }, edgeLayer); hubIn.style.setProperty("--col", C.s);
+const hub = el("g", { class: "hub", tabindex: 0, role: "button", "aria-label": "A need on the table" }, nodeLayer);
+el("circle", { cx: HX, cy: HY, r: 34 }, hub);
+const h1 = el("text", { x: HX, y: HY - 2, "text-anchor": "middle" }, hub); h1.textContent = "NEED";
+const h2 = el("text", { x: HX, y: HY + 13, "text-anchor": "middle", style: "font-size:9px" }, hub); h2.textContent = "ON TABLE";
+const hubStep = { id: "hub", g: hub, col: C.s, cx: HX, cy: HY, k: "All roads meet here", t: "A real need on the table", p: "Three roads, one destination: a person describing a problem they want solved.",
+  wp: [[lanes[2].end.cx, lanes[2].end.cy], [BUS, lanes[2].end.cy], [BUS, HY], [HX, HY]], edges: [...busEdges, hubIn] };
+S.push(hubStep);
+
+/* spine */
+function card(x, y, w, label, sub, col, id, k, t, p, wp, from) {
+  const g = el("g", { class: "node", tabindex: 0, role: "button", "aria-label": label + ": " + t }, nodeLayer);
+  g.style.setProperty("--col", col);
+  el("rect", { x, y, width: w, height: NH, rx: 12 }, g);
+  const a = el("text", { x: x + 14, y: y + 24, class: "l" }, g); a.textContent = label;
+  const b = el("text", { x: x + 14, y: y + 42, class: "s" }, g); b.textContent = sub;
+  const st = { id, g, col, cx: x + w / 2, cy: y + NH / 2, k, t, p, wp, edges: [] };
+  S.push(st); return st;
+}
+const mk = (d, col) => { const e = el("path", { class: "edge", d }, edgeLayer); e.style.setProperty("--col", col); return e; };
+const analyze = card(790, 173, NW, "Analyze", "Understand it", C.s, "an", "Step 1 · Analyze", "Analyze", "We take the project, problem or idea apart: goals, data, constraints, risks.", [[HX, HY], [856, 200]]);
+analyze.edges.push(mk("M" + (HX + 34) + " 200H790", C.s));
+const consult = card(950, 173, NW, "Consult", "Shape the answer", C.s, "co", "Step 2 · Consult", "Consult", "You get a clear recommendation: what to build, what to buy, what to skip.", [[856, 200], [1016, 200]]);
+consult.edges.push(mk("M922 200H950", C.s));
+const forkE1 = mk("M1016 227V283H870V340", C.a), forkE2 = mk("M1016 283H1090V340", C.b);
+const prod = card(795, 340, 150, "Agentic product", "Built for your need", C.a, "pr", "Step 3 · Path 1", "An AI agentic product", "We deliver an AI agentic product, built around your need and deployed in your stack.", [[1016, 200], [1016, 283], [870, 283], [870, 367]]);
+prod.edges.push(forkE1);
+const eng = card(1015, 340, 150, "Vouched engineers", "Interviewed by us", C.b, "en", "Step 3 · Path 2", "High-skill AI engineers", "Or we deliver the people: AI engineers, each one interviewed and vouched for by us.", [[870, 367], [870, 283], [1090, 283], [1090, 367]]);
+eng.edges.push(forkE2);
+const dep = card(905, 500, 150, "Deployed", "Live in your stack", C.s, "de", "Done", "Deployed", "Either way you end with something running, not a slide deck.", [[1090, 367], [1090, 447], [980, 447], [980, 527]]);
+dep.edges.push(mk("M870 394V447H980V500", C.a), mk("M1090 394V447H980", C.b));
+
+/* pointer */
+const ptr = el("g", { id: "ptr" }, dg);
+el("circle", { class: "halo", r: 9 }, ptr); el("circle", { class: "core", r: 8 }, ptr);
+const setP = (x, y) => ptr.setAttribute("transform", "translate(" + x + " " + y + ")");
+
+/* controller */
+const flow = (() => {
+  const N = S.length, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  let i = -1, playing = false, speed = 1, tok = 0, timer = 0, raf = 0, pos = [0, 0];
+  const SPEEDS = [0.75, 1, 1.5];
+
+  function paint(n) {
+    S.forEach((s, k) => { s.g.classList.toggle("on", k === n); s.g.classList.toggle("done", k < n); });
+    S.forEach((s, k) => s.edges.forEach(e => e.classList.toggle("done", k <= n)));
+    const s = S[n];
+    $("ck").textContent = (n + 1) + " / " + N + " · " + s.k; $("ck").style.setProperty("--col", s.col); $("ck").style.color = s.col;
+    $("ct").textContent = s.t; $("cp").textContent = s.p;
+    $("pg").style.width = ((n + 1) / N * 100) + "%";
+  }
+  function animate(path, ms, done) {
+    cancelAnimationFrame(raf);
+    const seg = [], tot = path.reduce((a, p, k) => { if (!k) return 0; const d = Math.hypot(p[0] - path[k - 1][0], p[1] - path[k - 1][1]); seg.push(d); return a + d; }, 0);
+    if (reduce || tot === 0) { const e = path[path.length - 1]; setP(e[0], e[1]); pos = e; return done(); }
+    const t0 = performance.now(), my = tok;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    (function step(now) {
+      if (my !== tok) return;
+      const t = Math.min(1, (now - t0) / ms); let d = ease(t) * tot, k = 0;
+      while (k < seg.length - 1 && d > seg[k]) { d -= seg[k]; k++; }
+      const f = seg[k] ? d / seg[k] : 1, a = path[k], b = path[k + 1];
+      pos = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; setP(pos[0], pos[1]);
+      if (t < 1) raf = requestAnimationFrame(step); else done();
+    })(t0);
+  }
+  function go(n, instant) {
+    clearTimeout(timer); cancelAnimationFrame(raf); const my = ++tok;
+    i = n; const s = S[n];
+    const after = () => { if (my !== tok) return; paint(n); if (playing) { if (n < N - 1) timer = setTimeout(() => go(n + 1), 3400 / speed); else { playing = false; $("bPlay").textContent = "Replay"; } } };
+    const arrive = () => { if (my !== tok) return; paint(n); ptr.style.opacity = 1; after(); };
+    if (instant || !s.wp || n === 0) {
+      ptr.style.opacity = 0;
+      timer = setTimeout(() => { if (my !== tok) return; setP(s.cx, s.cy); pos = [s.cx, s.cy]; ptr.style.opacity = 1; paint(n); if (playing) timer = setTimeout(() => { if (my !== tok) return; if (n < N - 1) go(n + 1); else { playing = false; $("bPlay").textContent = "Replay"; } }, 3400 / speed); }, instant ? 0 : 320);
+      if (instant) { setP(s.cx, s.cy); ptr.style.opacity = 1; }
+    } else {
+      /* highlight destination only once the pointer lands */
+      S.forEach((q, k) => q.g.classList.toggle("on", false));
+      animate([[pos[0], pos[1]], ...s.wp.slice(1)], 1300 / speed, () => { if (my !== tok) return; paint(n); if (playing) timer = setTimeout(() => { if (my !== tok) return; if (n < N - 1) go(n + 1); else { playing = false; $("bPlay").textContent = "Replay"; } }, 3400 / speed); });
+    }
+  }
+  /* jump-style steps: first node of each lane and the very first step fade in place */
+  S.forEach((s, k) => { if (s.id === "L10" || s.id === "L20") s.wp = null; });
+
+  function start() { stop(); i = -1; playing = !reduce; $("bPlay").textContent = playing ? "Pause" : "Play"; ptr.style.opacity = 0; go(0, false); }
+  function stop() { playing = false; tok++; clearTimeout(timer); cancelAnimationFrame(raf); }
+  function toggle() {
+    if (!playing) { if (i >= N - 1) { start(); return; } playing = true; $("bPlay").textContent = "Pause"; go(Math.max(0, i + (document.querySelector(".node.on,.hub.on") ? 1 : 0)), false); }
+    else { playing = false; clearTimeout(timer); $("bPlay").textContent = "Play"; }
+  }
+  $("bPlay").onclick = toggle;
+  $("bNext").onclick = () => { playing = false; $("bPlay").textContent = "Play"; go(Math.min(N - 1, i + 1), true); };
+  $("bPrev").onclick = () => { playing = false; $("bPlay").textContent = "Play"; go(Math.max(0, i - 1), true); };
+  $("bSpeed").onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $("bSpeed").textContent = speed + "×"; };
+  S.forEach((s, k) => { const jump = () => { playing = false; $("bPlay").textContent = "Play"; go(k, true); }; s.g.addEventListener("click", jump); s.g.addEventListener("keydown", e => { if (e.key === "Enter") jump(); }); });
+  return { start, stop, toggle };
+})();
+
+const h = parseInt(location.hash.slice(1), 10);
+show(h >= 1 && h <= slides.length ? h - 1 : 0);
+</script>
+</body>
+</html>
