@@ -1,0 +1,160 @@
+---
+import Logo from "./Logo.astro";
+import { BRAND_EXPANSION, CONTACT_HREF } from "../config";
+
+const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
+---
+
+<header class="hero grid-bg">
+  <div class="wrap inner">
+    <div class="copy">
+      <h1><Logo /><span class="sr-only"> — {BRAND_EXPANSION}</span></h1>
+      <p class="sub" aria-hidden="true">{BRAND_EXPANSION}</p>
+      <p class="tag">Bring us the problem. <span>We deploy the answer.</span></p>
+      <div class="actions">
+        <a class="btn" href={CONTACT_HREF}
+          >Tell us the problem <span class="arrow" aria-hidden="true">→</span></a
+        >
+        <span class="hint">AI software consultancy</span>
+      </div>
+    </div>
+
+    <svg
+      class="orbit"
+      viewBox="0 0 420 420"
+      role="img"
+      aria-labelledby="orbit-title"
+      style={`--orbit:path("${ORBIT_PATH}")`}
+    >
+      <title id="orbit-title">A path travelling from problem to deployed</title>
+      <defs>
+        <linearGradient id="og" x1="0" x2="1">
+          <stop offset="0" stop-color="#4fd1e8"></stop>
+          <stop offset=".5" stop-color="#ffb347"></stop>
+          <stop offset="1" stop-color="#c8f542"></stop>
+        </linearGradient>
+      </defs>
+      <path
+        d={ORBIT_PATH}
+        fill="none"
+        stroke="url(#og)"
+        stroke-width="2"
+        stroke-dasharray="3 9"
+        stroke-linecap="round"></path>
+      <circle cx="30" cy="330" r="5" fill="#4fd1e8"></circle>
+      <circle cx="390" cy="90" r="5" fill="#c8f542"></circle>
+      <circle class="runner" r="9"></circle>
+      <text x="40" y="362">PROBLEM</text>
+      <text x="396" y="120" text-anchor="end">DEPLOYED</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: clamp(48px, 8vw, 96px);
+    background-image:
+      radial-gradient(900px 420px at 85% -10%, #4fd1e814, transparent 70%),
+      radial-gradient(700px 380px at -5% 105%, #ffb34712, transparent 70%);
+  }
+
+  .inner {
+    display: grid;
+    gap: clamp(8px, 4vw, 40px);
+  }
+
+  h1 {
+    font-size: clamp(5.25rem, 1.6rem + 16.4vw, 14.375rem);
+    font-weight: 400;
+    line-height: 0.9;
+  }
+
+  .sub {
+    margin-top: clamp(20px, 2.6vw, 32px);
+    font: 500 clamp(0.75rem, 0.68rem + 0.3vw, 0.9375rem) var(--mono);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--s);
+  }
+
+  .tag {
+    margin-top: clamp(16px, 2.4vw, 28px);
+    font: 400 clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem) / 1.2 var(--serif);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .tag span {
+    display: inline-block;
+    color: var(--mut);
+    font-style: italic;
+  }
+
+  .actions {
+    margin-top: clamp(28px, 4vw, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .hint {
+    font: 400 0.8125rem var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+
+  .orbit {
+    order: -1;
+    width: min(100%, 300px);
+    height: auto;
+    justify-self: end;
+    margin-bottom: -56px;
+    overflow: visible;
+  }
+
+  .orbit text {
+    fill: var(--mut);
+    font: 400 12px var(--mono);
+    letter-spacing: 2px;
+  }
+
+  .runner {
+    fill: var(--s);
+    filter: drop-shadow(0 0 10px var(--s));
+    offset-path: var(--orbit);
+    offset-rotate: 0deg;
+    offset-distance: 0%;
+    animation: travel 9s linear infinite;
+  }
+
+  @keyframes travel {
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      align-items: start;
+    }
+
+    .orbit {
+      order: 0;
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .runner {
+      offset-distance: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import { BRAND_NAME, BRAND_TLD } from "../config";
+---
+
+<span class="mark"
+  >{BRAND_NAME}<span class="dot" aria-hidden="true"></span><span class="sr-only">.</span><small
+    >{BRAND_TLD}</small
+  ></span
+>
+
+<style>
+  /* Sized by the parent's font-size; proportions follow the deck's cover mark. */
+  .mark {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+
+  .dot {
+    width: 0.165em;
+    height: 0.165em;
+    margin: 0 0.035em 0 0.043em;
+    vertical-align: 0.035em;
+  }
+
+  small {
+    font-size: 0.52em;
+    color: var(--mut);
+    letter-spacing: -0.02em;
+  }
+</style>
