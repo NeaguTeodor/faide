@@ -1,0 +1,89 @@
+---
+const problems = [
+  {
+    title: "Ideas stall at the demo.",
+    text: "A prototype is easy. A working system inside your business is not.",
+  },
+  {
+    title: "Good AI engineers are hard to find.",
+    text: "Hiring one takes months, and you only learn if they are good afterwards.",
+  },
+  {
+    title: "Vendors sell tools, not outcomes.",
+    text: "You still have to work out what to build, and who builds it.",
+  },
+];
+---
+
+<section class="section" aria-labelledby="gap-h">
+  <div class="wrap cols">
+    <div class="big">
+      <p class="kick">The gap</p>
+      <h2 id="gap-h">Everyone has an AI idea. <em>Few have it running.</em></h2>
+    </div>
+    <ol>
+      {
+        problems.map((p, i) => (
+          <li>
+            <span class="n" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cols {
+    display: grid;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4rem);
+  }
+
+  ol {
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: clamp(44px, 6vw, 64px) 1fr;
+    gap: 6px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .n {
+    padding-top: 6px;
+    font: 500 0.875rem var(--mono);
+    color: var(--s);
+  }
+
+  h3 {
+    font: 400 clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem) / 1.15 var(--serif);
+  }
+
+  li p {
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .cols {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>

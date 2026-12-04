@@ -1,0 +1,130 @@
+---
+const paths = [
+  {
+    title: "An AI agentic product",
+    text: "Built around your need and deployed in your stack.",
+    points: [
+      "Agents that do the work, not just answer questions",
+      "Designed from the analysis, not from a template",
+      "Handed over running",
+    ],
+  },
+  {
+    title: "Vouched AI engineers",
+    text: "High-skill engineers who join your team.",
+    points: [
+      "Every engineer interviewed by us",
+      "Every engineer vouched for by us",
+      "Matched to the need, not to a job board",
+    ],
+  },
+];
+---
+
+<section class="section" aria-labelledby="paths-h">
+  <div class="wrap">
+    <p class="kick">Two ways we deliver</p>
+    <h2 id="paths-h">Same analysis. <em>Two possible outcomes.</em></h2>
+    <div class="two">
+      {
+        paths.map((p, i) => (
+          <article class="path">
+            <p class="lab">Path {String(i + 1).padStart(2, "0")}</p>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <ul>
+              {p.points.map((pt) => (
+                <li>{pt}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p class="foot">The need picks the path. <em>Not our catalog.</em></p>
+  </div>
+</section>
+
+<style>
+  .two {
+    display: grid;
+    gap: 48px;
+    margin-top: clamp(36px, 5vw, 64px);
+  }
+
+  .path:nth-child(1) {
+    --c1: var(--a);
+  }
+
+  .path:nth-child(2) {
+    --c1: var(--b);
+  }
+
+  .path + .path {
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+
+  .lab {
+    font: 500 0.8125rem var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c1);
+  }
+
+  h3 {
+    font: 400 clamp(2.25rem, 1.8rem + 2vw, 3.25rem) / 1.05 var(--serif);
+    margin: 14px 0 18px;
+  }
+
+  ul {
+    margin-top: 18px;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding: 10px 0 10px 28px;
+    border-top: 1px solid var(--line);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    color: var(--ink);
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.15em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c1);
+  }
+
+  .foot {
+    margin-top: clamp(40px, 6vw, 72px);
+    font: 400 clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem) / 1.2 var(--serif);
+    color: var(--ink);
+  }
+
+  .foot em {
+    color: var(--s);
+  }
+
+  @media (min-width: 760px) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .path {
+      padding: 10px 48px 0 0;
+    }
+
+    .path + .path {
+      padding: 10px 0 0 48px;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+const steps = [
+  {
+    title: "Analyze",
+    text: "We take your project, problem or idea apart: goals, constraints, data, risk.",
+  },
+  {
+    title: "Consult",
+    text: "You get a straight recommendation: what to build, what to buy, what to skip.",
+  },
+  {
+    title: "Deliver",
+    text: "Based on the need, we ship the product, or the people who will build it.",
+  },
+];
+---
+
+<section class="section" aria-labelledby="what-h">
+  <div class="wrap">
+    <p class="kick">What we do</p>
+    <h2 id="what-h">One idea, kept simple: you bring a need, <em>we deliver.</em></h2>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li class="st">
+            <span class="n" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  h2 {
+    max-width: 900px;
+  }
+
+  /* Mobile: vertical connector running through the numbered circles */
+  .steps {
+    position: relative;
+    display: grid;
+    gap: 36px;
+    margin-top: clamp(40px, 6vw, 72px);
+    list-style: none;
+  }
+
+  .steps::before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--a), var(--b), var(--s));
+  }
+
+  .st {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .st:nth-child(1) {
+    --c1: var(--a);
+  }
+
+  .st:nth-child(2) {
+    --c1: var(--b);
+  }
+
+  .st:nth-child(3) {
+    --c1: var(--s);
+  }
+
+  .n {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--c1);
+    border-radius: 50%;
+    background: var(--bg);
+    font: 500 1rem var(--mono);
+    color: var(--c1);
+  }
+
+  h3 {
+    font: 400 clamp(2rem, 1.7rem + 1.2vw, 2.5rem) / 1.1 var(--serif);
+    margin-bottom: 10px;
+  }
+
+  .st p {
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  }
+
+  /* Desktop: horizontal gradient connector, as in the deck */
+  @media (min-width: 760px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .steps::before {
+      left: 0;
+      right: 0;
+      top: 25px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: var(--grad);
+    }
+
+    .st {
+      display: block;
+    }
+
+    h3 {
+      margin-top: 26px;
+    }
+  }
+</style>
