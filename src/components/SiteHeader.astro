@@ -1,0 +1,26 @@
+---
+import Logo from "./Logo.astro";
+import { BRAND_NAME } from "../config";
+---
+
+<header>
+  <div class="wrap">
+    <a href="/" aria-label={`${BRAND_NAME} home`}><Logo /></a>
+  </div>
+</header>
+
+<style>
+  header {
+    padding-block: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 6px;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+  }
+</style>

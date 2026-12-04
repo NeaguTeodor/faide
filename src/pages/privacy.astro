@@ -1,0 +1,175 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Footer from "../components/Footer.astro";
+import {
+  BRAND_NAME,
+  BRAND_TLD,
+  COMPANY,
+  CONTACT_EMAIL,
+  CONTACT_HREF,
+  DATA_PROTECTION_AUTHORITY,
+  SITE_URL,
+} from "../config";
+
+const site = `${BRAND_NAME}.${BRAND_TLD}`;
+const host = new URL(SITE_URL).host;
+const updated = "4 December 2026";
+---
+
+<Base
+  title={`Privacy notice — ${site}`}
+  description={`How ${COMPANY.name} handles personal data on ${site}: no cookies, cookieless analytics, and email contact only.`}
+>
+  <SiteHeader />
+  <main id="main" class="wrap prose">
+    <p class="kick">Privacy</p>
+    <h1>Privacy notice</h1>
+    <p class="note" role="note">
+      <strong>Template.</strong> This notice is a draft and must be reviewed by a qualified person before
+      it is relied on.
+    </p>
+    <p>Last updated: {updated}</p>
+
+    <h2>Who is responsible</h2>
+    <p>
+      The data controller for {site} (served at {host}) is:
+    </p>
+    <address>
+      {COMPANY.name}<br />
+      CUI: {COMPANY.cui}<br />
+      Reg. Com.: {COMPANY.regCom}<br />
+      {COMPANY.address}<br />
+      <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>
+    </address>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>This site sets no cookies and uses no local storage.</li>
+      <li>There are no forms, accounts, advertising or tracking pixels.</li>
+      <li>We only learn who you are if you choose to email us.</li>
+    </ul>
+
+    <h2>What we process, and why</h2>
+
+    <h3>Visiting the site</h3>
+    <p>
+      The site is hosted on Cloudflare Pages. To deliver pages and protect the service, Cloudflare
+      processes technical request data such as your IP address, browser type and the page requested.
+      We rely on our legitimate interest in running a secure website (Art. 6(1)(f) GDPR).
+    </p>
+
+    <h3>Analytics</h3>
+    <p>
+      We use Cloudflare Web Analytics to count visits and see which pages are read. It does not use
+      cookies, does not store anything on your device and does not build a profile of you. We only
+      see aggregated figures. The legal basis is our legitimate interest in understanding how the
+      site is used (Art. 6(1)(f) GDPR).
+    </p>
+
+    <h3>Emailing us</h3>
+    <p>
+      If you write to <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>, we process your email address, your
+      name if you give it, and whatever you put in the message, in order to reply and to discuss a
+      possible engagement. The legal basis is taking steps at your request before entering into a
+      contract (Art. 6(1)(b) GDPR) or our legitimate interest in answering enquiries (Art. 6(1)(f)
+      GDPR). Our mailbox is provided by Google Workspace.
+    </p>
+
+    <h2>Who receives the data</h2>
+    <ul>
+      <li>Cloudflare, Inc. — hosting, security and cookieless analytics.</li>
+      <li>Google Ireland Limited / Google LLC — email (Google Workspace).</li>
+    </ul>
+    <p>
+      Both act as our processors. Where data is transferred outside the European Economic Area, the
+      transfer relies on the EU–US Data Privacy Framework or the European Commission's standard
+      contractual clauses. We do not sell personal data or share it for advertising.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>
+      Analytics figures are aggregated and not linked to you. Emails are kept for as long as needed
+      to handle your enquiry and any resulting engagement, and afterwards only as long as the law
+      requires.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Under the GDPR you can ask for access to your data, correction, erasure, restriction of
+      processing and data portability, and you can object to processing based on legitimate
+      interest. To use any of these rights, email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
+    </p>
+    <p>
+      You also have the right to complain to the supervisory authority in {COMPANY.country}:{" "}
+      {DATA_PROTECTION_AUTHORITY.name},{" "}<a href={DATA_PROTECTION_AUTHORITY.url} rel="noopener"
+        >{new URL(DATA_PROTECTION_AUTHORITY.url).host}</a
+      >.
+    </p>
+
+    <h2>Changes</h2>
+    <p>If this notice changes, the new version will be published on this page with a new date.</p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .prose {
+    max-width: 760px;
+    padding-block: clamp(48px, 8vw, 96px);
+  }
+
+  h1 {
+    font: 400 clamp(2.75rem, 2rem + 4vw, 4rem) / 1.05 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    margin-top: 2em;
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  }
+
+  h3 {
+    margin-top: 1.6em;
+    font: 600 1.0625rem var(--sans);
+    color: var(--ink);
+  }
+
+  p,
+  ul,
+  address {
+    margin-top: 1em;
+    font-size: 1.0625rem;
+    color: var(--mut);
+  }
+
+  address {
+    font-style: normal;
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  ul {
+    padding-left: 1.2em;
+  }
+
+  li + li {
+    margin-top: 0.4em;
+  }
+
+  .note {
+    padding: 14px 18px;
+    border: 1px solid var(--b);
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .note strong {
+    color: var(--b);
+  }
+</style>

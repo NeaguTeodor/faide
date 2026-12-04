@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import { BRAND_NAME, BRAND_TLD } from "../config";
+---
+
+<Base title={`Page not found — ${BRAND_NAME}.${BRAND_TLD}`} noindex>
+  <main id="main" class="nf grid-bg">
+    <div class="wrap">
+      <p class="mark" aria-hidden="true"><Logo /></p>
+      <p class="kick">Error 404</p>
+      <h1>This page was <em class="accent">never deployed.</em></h1>
+      <p>The address may be mistyped, or the page has moved.</p>
+      <a class="btn" href="/">Back to the start <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: 64px;
+    background-image: radial-gradient(900px 420px at 85% -10%, #4fd1e814, transparent 70%);
+  }
+
+  .mark {
+    margin-bottom: clamp(32px, 6vw, 64px);
+    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    color: var(--ink);
+  }
+
+  h1 {
+    font: 400 clamp(2.5rem, 1.6rem + 4vw, 4rem) / 1.05 var(--serif);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 + p {
+    margin-top: 16px;
+  }
+
+  .btn {
+    margin-top: 36px;
+  }
+</style>

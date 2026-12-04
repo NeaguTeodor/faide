@@ -27,6 +27,12 @@ export const COMPANY = {
   country: "Romania",
 } as const;
 
+/** Supervisory authority named in the privacy notice (follows COMPANY.country). */
+export const DATA_PROTECTION_AUTHORITY = {
+  name: "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP)",
+  url: "https://www.dataprotection.ro",
+} as const;
+
 /** Default page metadata. */
 export const SITE_TITLE = `${BRAND_NAME}.${BRAND_TLD} — ${BRAND_EXPANSION}`;
 export const SITE_DESCRIPTION =
