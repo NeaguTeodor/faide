@@ -7,5 +7,12 @@
     // /privacy is served from privacy.html; unknown paths get 404.html
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // Production is served only on the custom domains; www redirects to the apex (Cloudflare redirect rule).
+  "routes": [
+    { "pattern": "faideflow.com", "custom_domain": true },
+    { "pattern": "www.faideflow.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": true
 }
