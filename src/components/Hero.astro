@@ -16,7 +16,7 @@ const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
         <a class="btn" href={CONTACT_HREF}
           >Tell us the problem <span class="arrow" aria-hidden="true">→</span></a
         >
-        <span class="hint">AI software consultancy</span>
+        <span class="hint">AI consultancy and delivery</span>
       </div>
     </div>
 
@@ -26,7 +26,7 @@ const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
       role="img"
       aria-labelledby="orbit-title"
     >
-      <title id="orbit-title">A path travelling from problem to deployed</title>
+      <title id="orbit-title">A path running from a problem to a deployed solution</title>
       <defs>
         <linearGradient id="og" x1="0" x2="1">
           <stop offset="0" stop-color="#4fd1e8"></stop>
@@ -68,7 +68,7 @@ const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
   }
 
   h1 {
-    font-size: clamp(5.25rem, 1.6rem + 16.4vw, 14.375rem);
+    font-size: clamp(3.25rem, 0.9rem + 11.6vw, 8.5rem);
     font-weight: 400;
     line-height: 0.9;
   }
@@ -143,6 +143,11 @@ const ORBIT_PATH = "M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90";
     .inner {
       grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
       align-items: start;
+    }
+
+    /* Sized so the wordmark stays inside its column, clear of the orbit */
+    h1 {
+      font-size: clamp(4.25rem, 18.2vw - 5.8rem, 8.5rem);
     }
 
     .orbit {

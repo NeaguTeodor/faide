@@ -20,7 +20,12 @@ interface Props {
 
 const { title = SITE_TITLE, description = SITE_DESCRIPTION, noindex = false, jsonLd } = Astro.props;
 
-const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+// With build.format "file" the pathname is /index.html or /privacy.html; the public URLs have neither.
+const path =
+  Astro.url.pathname
+    .replace(/\.html$/, "")
+    .replace(/\/index$/, "")
+    .replace(/\/+$/, "") || "/";
 const canonical = new URL(path, SITE_URL).href;
 const ogImage = new URL("/og.png", SITE_URL).href;
 ---

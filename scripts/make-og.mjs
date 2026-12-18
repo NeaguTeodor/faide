@@ -10,6 +10,9 @@ import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { BRAND_EXPANSION, BRAND_NAME, BRAND_TLD } from "../src/config.ts";
 
+const [lead, ...rest] = BRAND_NAME.split(" ");
+const tail = rest.join("");
+
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const out = join(root, "public", "og.png");
 const font = (p) => pathToFileURL(join(root, "node_modules", p)).href;
@@ -38,9 +41,9 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;color:#eaf0f4;b
  background-image:radial-gradient(900px 420px at 85% -10%,#4fd1e822,transparent 70%),radial-gradient(700px 380px at -5% 105%,#ffb3471c,transparent 70%),linear-gradient(#0a0e13,#0f151c)}
 body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
 .bar{position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,#4fd1e8,#ffb347,#c8f542)}
-.mark{position:absolute;left:72px;top:150px;font:400 190px/.9 "Instrument Serif",serif;letter-spacing:-.04em;white-space:nowrap}
-.dot{display:inline-block;width:32px;height:32px;border-radius:50%;background:#c8f542;margin:0 7px 0 9px;vertical-align:7px;box-shadow:0 0 0 10px #c8f54233}
-.mark small{font-size:100px;color:#8a9aab;letter-spacing:-.02em}
+.mark{position:absolute;left:72px;top:195px;font:400 140px/.9 "Instrument Serif",serif;letter-spacing:-.04em;white-space:nowrap}
+.dot{display:inline-block;width:24px;height:24px;border-radius:50%;background:#c8f542;margin:0 5px 0 7px;vertical-align:5px;box-shadow:0 0 0 7px #c8f54233}
+.mark small{font-size:74px;color:#8a9aab;letter-spacing:-.02em}
 .sub{position:absolute;left:78px;top:366px;font:500 20px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#c8f542}
 .tag{position:absolute;left:76px;top:420px;font:400 52px/1.2 "Instrument Serif",serif}
 .tag span{display:block;color:#8a9aab;font-style:italic}
@@ -50,7 +53,7 @@ svg{position:absolute;right:56px;top:60px;width:380px;height:380px}
 <svg viewBox="0 0 420 420"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4fd1e8"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#c8f542"/></linearGradient></defs>
 <path d="M30 330 C 30 150, 190 190, 200 120 S 330 40, 390 90" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
 <circle cx="30" cy="330" r="6" fill="#4fd1e8"/><circle cx="390" cy="90" r="11" fill="#c8f542"/></svg>
-<div class="mark">${BRAND_NAME}<span class="dot"></span><small>${BRAND_TLD}</small></div>
+<div class="mark">${lead}${tail ? `<em>${tail}</em>` : ""}<span class="dot"></span><small>${BRAND_TLD}</small></div>
 <div class="sub">${BRAND_EXPANSION}</div>
 <div class="tag">Bring us the problem.<span>We deploy the answer.</span></div>`;
 

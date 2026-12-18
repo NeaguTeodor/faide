@@ -4,7 +4,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import Footer from "../components/Footer.astro";
 import {
   BRAND_NAME,
-  BRAND_TLD,
+  BRAND_SITE,
   COMPANY,
   CONTACT_EMAIL,
   CONTACT_HREF,
@@ -12,13 +12,13 @@ import {
   SITE_URL,
 } from "../config";
 
-const site = `${BRAND_NAME}.${BRAND_TLD}`;
+const site = BRAND_SITE;
 const host = new URL(SITE_URL).host;
-const updated = "4 December 2026";
+const updated = "17 December 2026";
 ---
 
 <Base
-  title={`Privacy notice — ${site}`}
+  title={`Privacy notice — ${BRAND_NAME}`}
   description={`How ${COMPANY.name} handles personal data on ${site}: no cookies, cookieless analytics, and email contact only.`}
 >
   <SiteHeader />

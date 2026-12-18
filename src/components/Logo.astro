@@ -1,11 +1,15 @@
 ---
 import { BRAND_NAME, BRAND_TLD } from "../config";
+
+// First word upright, the rest in italic: "faide" + "flow", written as one word.
+const [lead, ...rest] = BRAND_NAME.split(" ");
+const tail = rest.join("");
 ---
 
 <span class="mark"
-  >{BRAND_NAME}<span class="dot" aria-hidden="true"></span><span class="sr-only">.</span><small
-    >{BRAND_TLD}</small
-  ></span
+  >{lead}{tail && <em>{tail}</em>}<span class="dot" aria-hidden="true"></span><span class="sr-only"
+    >.</span
+  ><small>{BRAND_TLD}</small></span
 >
 
 <style>
@@ -16,6 +20,10 @@ import { BRAND_NAME, BRAND_TLD } from "../config";
     line-height: 0.9;
     letter-spacing: -0.04em;
     white-space: nowrap;
+  }
+
+  em {
+    font-style: italic;
   }
 
   .dot {

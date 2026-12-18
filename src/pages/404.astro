@@ -1,16 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
-import { BRAND_NAME, BRAND_TLD } from "../config";
+import { BRAND_NAME } from "../config";
 ---
 
-<Base title={`Page not found — ${BRAND_NAME}.${BRAND_TLD}`} noindex>
+<Base title={`Page not found — ${BRAND_NAME}`} noindex>
   <main id="main" class="nf grid-bg">
     <div class="wrap">
       <p class="mark" aria-hidden="true"><Logo /></p>
       <p class="kick">Error 404</p>
       <h1>This page was <em class="accent">never deployed.</em></h1>
-      <p>The address may be mistyped, or the page has moved.</p>
+      <p>The address may be mistyped, or the page may have moved.</p>
       <a class="btn" href="/">Back to the start <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </main>

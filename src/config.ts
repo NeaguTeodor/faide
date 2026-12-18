@@ -4,19 +4,25 @@
  */
 
 /** Canonical origin of the site, no trailing slash. */
-export const SITE_URL = "https://faide.pages.dev";
+export const SITE_URL = "https://faideflow.com";
 
-/** Brand name, shown before the dot in the logo. */
-export const BRAND_NAME = "faide";
+/** Brand name as written in prose. The first word is what BRAND_EXPANSION spells out. */
+export const BRAND_NAME = "faide flow";
+
+/** Brand name without spaces, shown before the dot in the logo and used as the site name. */
+export const BRAND_HANDLE = BRAND_NAME.replace(/\s+/g, "");
 
 /** Shown after the dot in the logo. */
 export const BRAND_TLD = "com";
 
-/** What the brand name stands for. */
+/** Site name as it is written in running text, e.g. in the footer and privacy notice. */
+export const BRAND_SITE = `${BRAND_HANDLE}.${BRAND_TLD}`;
+
+/** What the first word of the brand name stands for. */
 export const BRAND_EXPANSION = "Forward AI Deploy Engineers";
 
 /** Public contact address, used for every mailto link. */
-export const CONTACT_EMAIL = "contact@example.com";
+export const CONTACT_EMAIL = "contact@faideflow.com";
 
 /** Legal entity operating the site. */
 export const COMPANY = {
@@ -34,9 +40,9 @@ export const DATA_PROTECTION_AUTHORITY = {
 } as const;
 
 /** Default page metadata. */
-export const SITE_TITLE = `${BRAND_NAME}.${BRAND_TLD} — ${BRAND_EXPANSION}`;
+export const SITE_TITLE = `${BRAND_NAME} — ${BRAND_EXPANSION}`;
 export const SITE_DESCRIPTION =
-  "AI software consultancy. Bring us the problem: we analyze it, give you a straight recommendation, and deliver an agentic product or vouched AI engineers.";
+  `${BRAND_NAME} is an AI software consultancy. Bring us a problem: we analyze it, recommend a way forward, and deliver an agentic product or vouched AI engineers.`;
 
 /** mailto link for the primary call to action. */
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;

@@ -1,0 +1,11 @@
+// Cloudflare Workers static-assets deployment: serves the built dist/ folder as-is.
+{
+  "name": "faideflow",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /privacy is served from privacy.html; unknown paths get 404.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

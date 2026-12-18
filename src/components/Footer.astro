@@ -1,5 +1,5 @@
 ---
-import { BRAND_NAME, BRAND_TLD, COMPANY, CONTACT_EMAIL, CONTACT_HREF } from "../config";
+import { BRAND_SITE, COMPANY, CONTACT_EMAIL, CONTACT_HREF } from "../config";
 
 const year = new Date().getFullYear();
 ---
@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
       <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>
     </nav>
     <p class="copy">
-      © {year}{" "}{COMPANY.name}. {BRAND_NAME}.{BRAND_TLD} is operated by {COMPANY.name}, {COMPANY.country}.
+      © {year}{" "}{COMPANY.name}. {BRAND_SITE} is operated by {COMPANY.name}, {COMPANY.country}.
     </p>
   </div>
 </footer>
